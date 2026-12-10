@@ -14,8 +14,11 @@ const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZ
 const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
   { maxZoom: 19, attribution: 'Tiles © Esri' });
 const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, subdomains: 'abc', attribution: '© OpenStreetMap, SRTM, © OpenTopoMap' });
-osm.addTo(map);
+const BASE = { osm, topo, sat };
+const baseKey = 'ub-basemap';
+(BASE[localStorage.getItem(baseKey)] || sat).addTo(map);
 L.control.layers({ 'OpenStreetMap': osm, 'Рельеф (OpenTopoMap)': topo, 'Хиймэл дагуул': sat }, null, { position: 'topright' }).addTo(map);
+map.on('baselayerchange', e => { const k = Object.keys(BASE).find(k => BASE[k] === e.layer); if (k) localStorage.setItem(baseKey, k); });
 const side = document.getElementById('side');
 document.getElementById('cfg').onclick = () => { const b = document.getElementById('cfgbox'); b.hidden = !b.hidden; };
 document.getElementById('tog').onclick = () => { side.classList.toggle('closed'); setTimeout(() => map.invalidateSize(), 50); };

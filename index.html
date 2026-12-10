@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Улаанбаатар – Оффисын хамрах бүс</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="lib/leaflet.draw.css">
+<style>
+ html,body{margin:0;height:100%;font-family:Segoe UI,Arial,sans-serif}
+ #wrap{display:flex;height:100vh;width:100vw}
+ #side{width:290px;flex:none;padding:12px;box-sizing:border-box;background:#fff;overflow:auto;border-right:1px solid #ddd}
+ #map{flex:1;min-width:0;height:100%}
+ #tog{display:none;width:100%;margin:0 0 8px}
+ @media (max-width:700px){
+  #wrap{flex-direction:column}
+  #side{width:100%;max-height:42vh;border-right:0;border-bottom:1px solid #ddd}
+  #side.closed>:not(#tog){display:none}
+  #side.closed{max-height:none}
+  #tog{display:block}
+  #map{flex:1;height:auto;min-height:0}
+ }
+ h1{font-size:17px;margin:0 0 4px}
+ .hint{font-size:12px;color:#666;margin:0 0 10px}
+ .office{display:flex;align-items:center;gap:8px;padding:9px;border:2px solid #e3e3e3;border-radius:8px;margin-bottom:8px;cursor:pointer}
+ .office:hover{background:#f6f6f6}
+ .office.focus{border-color:var(--c);background:#f9f9f9}
+ .office.draw{box-shadow:inset 4px 0 0 var(--c)}
+ .dot{width:18px;height:18px;border-radius:50%;background:var(--c);flex:none}
+ .office b{flex:1}.cnt{font-size:12px;color:#555}
+ button{padding:7px 10px;margin:3px 3px 0 0;border:1px solid #bbb;background:#f3f3f3;border-radius:6px;cursor:pointer}
+ button:hover{background:#e8e8e8}
+ .pin{box-sizing:border-box;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 1px 5px #0006}
+ .pin.branch{border-radius:3px;transform:rotate(45deg);width:20px;height:20px;margin:5px;background:#7e57c2}
+ .lbl{background:#fff;border:2px solid var(--c);font-weight:600;padding:2px 6px}
+ .arealbl{background:#fffd;border:0;font-weight:700;font-size:12px;box-shadow:none;padding:1px 4px}
+ .cnt{text-align:right}
+ .bdot{background:#7e57c2;border-radius:3px}.branchrow{padding:5px 8px}
+ .office button{padding:2px 6px;margin:0}
+ .lockedpin::after{content:'🔒';position:absolute;transform:rotate(45deg);font-size:12px;left:3px;top:2px}
+ .ll{display:block;font-weight:400;font-size:11px;color:#777}
+ .dim{opacity:.3}
+ #mode{font-size:13px;margin:8px 0;padding:6px;background:#eef;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="wrap">
+ <div id="side">
+  <button id="tog">☰ Цэс нээх/хаах</button>
+  <h1>Оффисын хамрах бүс</h1>
+  <p class="hint">Оффис сонгоод «Зурах» товчоор бүсээ зурна. Бүс дээр дарж оффис солих/устгах, «Засах» (дээд зүүн) ба «Бүсийг зөөх»-өөр хэлбэр, байршлыг өөрчилнө. Оффисын тэмдгийг чирж байршлыг солино. Оффис дээр дарвал зөвхөн түүний бүс тод харагдана.</p>
+  <div id="offices"></div>
+  <h2 style="font-size:14px;margin:12px 0 6px">Салбар</h2>
+  <div id="branches"></div>
+  <button id="addb">+ Салбар нэмэх</button>
+  <div id="mode"></div>
+  <button id="cfg" style="background:none;border:0;color:#666;cursor:pointer;margin-top:8px">⚙ Тохиргоо</button>
+  <div id="cfgbox" hidden>
+  <button id="sv" style="font-weight:700">💾 Бүх бүсийг хадгалах</button>
+  <button id="rb">↩ Нөөцөөс сэргээх</button>
+  <button id="lk">🔒 Бүгдийг түгжих</button>
+  <button id="mv">Бүсийг зөөх</button>
+  <button id="all">Бүгдийг харуулах</button>
+  <button id="exp">Экспорт</button>
+  <button id="bk" title="Одоогийн бүх байршил, бүс, нэрийг GeoJSON файлаар татаж авна">⬇ Нөөцлөх (GeoJSON татах)</button>
+  <button id="imp">Импорт</button>
+  <button id="clr">Бүгдийг устгах</button>
+  <button id="sd" title="Бүх байршил, бүс, нэрийг сервер дээр үндсэн болгож хадгална (өөр browser дээр ч гарна)">★ Одоогийнхыг үндсэн болгох</button>
+  <button id="rst">Анхны байдалд</button>
+  <div id="saved" style="font-size:12px;color:#2e7d32;margin-top:8px;opacity:.5">Автоматаар хадгална</div>
+    </div>
+  <input type="file" id="file" accept=".geojson,.json" hidden>
+ </div>
+ <div id="map"></div>
+</div>
+<script src="lib/leaflet.js"></script>
+<script src="lib/leaflet.draw.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

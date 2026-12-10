@@ -1,0 +1,66 @@
+﻿{
+    "type":  "FeatureCollection",
+    "calibration":  2,
+    "features":  [
+                     {
+                         "type":  "Feature",
+                         "properties":  {
+                                            "officeMarker":  "office",
+                                            "name":  "Төв салбар",
+                                            "locked":  true
+                                        },
+                         "geometry":  {
+                                          "type":  "Point",
+                                          "coordinates":  [
+                                                              106.9156,
+                                                              47.9297
+                                                          ]
+                                      }
+                     },
+                     {
+                         "type":  "Feature",
+                         "properties":  {
+                                            "officeMarker":  "mongol",
+                                            "name":  "Монгол салбар",
+                                            "locked":  true
+                                        },
+                         "geometry":  {
+                                          "type":  "Point",
+                                          "coordinates":  [
+                                                              106.9526,
+                                                              47.9272
+                                                          ]
+                                      }
+                     },
+                     {
+                         "type":  "Feature",
+                         "properties":  {
+                                            "officeMarker":  "altai",
+                                            "name":  "Алтайхотхон салбар",
+                                            "locked":  true
+                                        },
+                         "geometry":  {
+                                          "type":  "Point",
+                                          "coordinates":  [
+                                                              106.8835,
+                                                              47.9095
+                                                          ]
+                                      }
+                     },
+                     {
+                         "type":  "Feature",
+                         "properties":  {
+                                            "officeMarker":  "denj",
+                                            "name":  "Дэнжийн 1000 салбар",
+                                            "locked":  true
+                                        },
+                         "geometry":  {
+                                          "type":  "Point",
+                                          "coordinates":  [
+                                                              106.9002,
+                                                              47.9459
+                                                          ]
+                                      }
+                     }
+                 ]
+}

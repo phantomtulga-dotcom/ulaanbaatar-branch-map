@@ -331,9 +331,17 @@ document.getElementById('sd').onclick = async () => {
   let gj = null;
   try { gj = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   if (!gj) { try { gj = JSON.parse(localStorage.getItem(KEY + '-backup') || 'null'); } catch (e) {} }
-  if (!gj) {
-    try { const r = await fetch('data/default-zones.geojson'); if (r.ok) gj = await r.json(); } catch (e) {}
+  let dtext = null;
+  try { const r = await fetch('data/default-zones.geojson'); if (r.ok) dtext = await r.text(); } catch (e) {}
+  const remote = !['localhost', '127.0.0.1'].includes(location.hostname);
+  // On the deployed site a newly published default replaces any older stored state once
+  const sig = dtext ? dtext.length + ':' + dtext.slice(-200) : '';
+  if (remote && dtext && localStorage.getItem('ub-defaults-sig') !== sig) {
+    try { gj = JSON.parse(dtext); localStorage.setItem('ub-defaults-sig', sig); } catch (e) {}
+  } else if (!gj && dtext) {
+    try { gj = JSON.parse(dtext); } catch (e) {}
   }
   if (gj) load(gj);
   refresh();
+  if (remote && gj && localStorage.getItem('ub-defaults-sig') === sig) save();
 })();

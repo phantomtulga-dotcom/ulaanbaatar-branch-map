@@ -3,6 +3,7 @@
   { id: 'mongol', name: 'Монгол салбар', color: '#1e88e5', pos: [47.9272, 106.9526] },
   { id: 'altai', name: 'Алтайхотхон салбар', color: '#43a047', pos: [47.9095, 106.8835] },
   { id: 'denj', name: 'Дэнжийн 1000 салбар', color: '#fb8c00', pos: [47.9459, 106.9002] },
+  { id: 'nalaikh', name: 'Налайх салбар', color: '#8e24aa', pos: [47.7700, 107.2520] },
 ];
 const OLD_NAMES = { office: 'Оффис', mongol: 'Монгол оффис', altai: 'Алтайхотхон', denj: 'Дэнжийн 1000' };
 const KEY = 'ub-office-zones-v1';

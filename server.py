@@ -35,4 +35,4 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    http.server.ThreadingHTTPServer(('127.0.0.1', 8080), Handler).serve_forever()
+    http.server.ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('PORT', 8080))), Handler).serve_forever()
